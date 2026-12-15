@@ -1,0 +1,20 @@
+
+ddz_pwdj_ani.png
+size: 208,119
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ddz_pwdj_quan_ani
+  rotate: false
+  xy: 2, 2
+  size: 120, 115
+  orig: 128, 128
+  offset: 6, 6
+  index: -1
+ddz_pwdj_shou_ani
+  rotate: false
+  xy: 124, 33
+  size: 82, 84
+  orig: 82, 84
+  offset: 0, 0
+  index: -1
