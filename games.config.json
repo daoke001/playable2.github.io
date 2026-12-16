@@ -1,0 +1,426 @@
+{
+  "_readme": {
+    "title": "配置文件说明（只保存在本文件里，页面上不再展示，供你自己查阅）",
+    "usage": "本页所有文案都在这个文件里，改完保存刷新主页即可生效，不需要动 index.html。带 En 后缀的字段是英文版，主页会按浏览器语言自动选择。",
+    "fieldsTitle": "字段说明",
+    "fields": {
+      "brand.name / brand.nameEn": "顶部品牌名（中文 / 英文），请换成你的公司或工作室名",
+      "brand.tagline / brand.taglineEn": "品牌副标题",
+      "hero.title / hero.titleEn": "头图主标题",
+      "hero.subtitle / hero.subtitleEn": "头图说明文案",
+      "hero.ctaText / hero.ctaTextEn": "主按钮文字",
+      "hero.ctaHref": "主按钮链接。填 #contact 跳到联系方式，或填 mailto:你的邮箱",
+      "hero.stats": "关键数据条，数组。当前是空数组，所以整行不显示。想恢复就把数组填上，每项 { value, label, labelEn }（原值：17 语种 / 2–5MB / mraid / 即开即玩）",
+      "work.title / work.titleEn": "作品集区块标题",
+      "work.subtitle / work.subtitleEn": "作品集区块说明",
+      "contact.title / contact.titleEn": "联系区块标题",
+      "contact.text / contact.textEn": "联系区块说明",
+      "contact.email": "联系邮箱，填了自动生成 mailto 按钮",
+      "contact.emailLabel / contact.emailLabelEn": "邮箱前面的标签文字（中文 / 英文）",
+      "contact.qrImage": "微信二维码图片路径。换成你自己的图即可覆盖 assets/wechat-qr.png",
+      "contact.qrCaption / contact.qrCaptionEn": "二维码下方说明文字（中文 / 英文）",
+      "site.title / site.titleEn": "浏览器标签页标题（中文 / 英文）",
+      "theme.default": "主题默认模式：dark 或 light",
+      "games": "作品列表。数组顺序 = 展示顺序",
+      "games[].id": "唯一标识，不要重名。缩略图默认取 assets/previews/<id>.jpg",
+      "games[].title / games[].titleEn": "卡片标题（中文 / 英文）",
+      "games[].file": "试玩 html 路径，相对 index.html",
+      "games[].cover": "缩略图路径。留空或不填自动取 assets/previews/<id>.jpg；填 false 则用首字母色块",
+      "games[].genre / games[].genreEn": "玩法类型（中文 / 英文）",
+      "games[].languages": "支持语言数量（保留字段，卡片上已不显示）",
+      "games[].platforms": "可投放平台数组（保留字段，卡片上不显示）",
+      "games[].orientation / games[].orientationEn": "画面规格（中文 / 英文，保留字段，卡片上已不显示）",
+      "games[].size": "包体大小（保留字段，卡片上已不显示）",
+      "games[].description / games[].descriptionEn": "一句话描述（中文 / 英文）",
+      "games[].tags / games[].tagsEn": "标签数组（中文 / 英文）",
+      "games[].landingUrl / landingUrlIos": "素材自身的 CTA 落地页，保留备用，卡片上不显示",
+      "games[].enabled": "填 false 则不在主页显示",
+      "games[].order": "排序权重，数字小的排在前面"
+    },
+    "note": "JSON 不支持注释。想留备注就加一个 _note 字段，页面不会渲染它。"
+  },
+  "_readmeEn": {
+    "title": "Config reference (kept in this file only, no longer rendered on the page)",
+    "usage": "Every line of copy on this page lives in this file. Edit and refresh — index.html needs no changes. Fields ending in En are the English versions, selected automatically by browser language.",
+    "fieldsTitle": "Fields",
+    "fields": {
+      "brand.name / brand.nameEn": "Brand name shown top-left — replace with your studio or company name",
+      "brand.tagline / brand.taglineEn": "Brand tagline",
+      "hero.title / hero.titleEn": "Headline",
+      "hero.subtitle / hero.subtitleEn": "Hero description",
+      "hero.ctaText / hero.ctaTextEn": "Primary button label",
+      "hero.ctaHref": "Primary button link: #contact, or mailto:you@example.com",
+      "hero.stats": "Key stats strip. Currently an empty array, so the whole row is hidden. Restore it by filling the array; each item is { value, label, labelEn } (previous values: 17 languages / 2–5 MB / mraid / instant play)",
+      "work.title / work.titleEn": "Portfolio section title",
+      "work.subtitle / work.subtitleEn": "Portfolio section description",
+      "contact.title / contact.titleEn": "Contact section title",
+      "contact.text / contact.textEn": "Contact section description",
+      "contact.email": "Contact email — renders a mailto button",
+      "contact.emailLabel / contact.emailLabelEn": "Label shown before the email address",
+      "contact.qrImage": "WeChat QR image path — overwrite assets/wechat-qr.png with your own",
+      "contact.qrCaption / contact.qrCaptionEn": "Caption shown under the QR code",
+      "site.title / site.titleEn": "Browser tab title",
+      "theme.default": "Default theme: dark or light",
+      "games": "Portfolio list. Array order is display order",
+      "games[].id": "Unique key. Thumbnail defaults to assets/previews/<id>.jpg",
+      "games[].title / games[].titleEn": "Card title",
+      "games[].file": "Path to the playable html, relative to index.html",
+      "games[].cover": "Thumbnail path. Leave empty or omit to auto-use assets/previews/<id>.jpg; set to false for the initial tile",
+      "games[].genre / games[].genreEn": "Gameplay genre",
+      "games[].languages": "Number of supported languages (kept for reference, no longer shown on cards)",
+      "games[].platforms": "Ad networks it can run on (kept for reference, not shown on cards)",
+      "games[].orientation / games[].orientationEn": "Creative spec (kept for reference, no longer shown on cards)",
+      "games[].size": "Bundle size (kept for reference, no longer shown on cards)",
+      "games[].description / games[].descriptionEn": "Short description",
+      "games[].tags / games[].tagsEn": "Tag list",
+      "games[].landingUrl / landingUrlIos": "The creative's own CTA landing pages — kept for reference, not shown on cards",
+      "games[].enabled": "Set to false to hide it",
+      "games[].order": "Sort weight, lower comes first"
+    },
+    "note": "JSON has no comment syntax. Use a _note field for your own remarks; the page will not render it."
+  },
+  "brand": {
+    "ogImage": "assets/og.jpg",
+    "name": "试玩广告工作室",
+    "nameEn": "Playable Ads Studio",
+    "tagline": "H5 可玩广告定制",
+    "taglineEn": "H5 Playable Ads Production",
+    "_note": "把 brand.name / brand.nameEn 换成你的公司或工作室名"
+  },
+  "hero": {
+    "title": "给游戏发行与买量团队，做能直接投放的 H5 可玩广告",
+    "titleEn": "Playable H5 ads that publishers and UA teams can actually ship",
+    "subtitle": "从玩法原型到投放素材，单文件交付、免下载即开即玩。多语言本地化，包体 2–5MB，遵循 mraid 规范，AppLovin、Google Ads、Unity Ads、Facebook、ironSource 等多平台可直接投放。",
+    "subtitleEn": "From prototype to live creative — shipped as a single file, no install, no download. Fully localized into multiple languages, 2–5 MB bundles, built to the mraid standard for AppLovin, Google Ads, Unity Ads, Facebook, ironSource and other major networks.",
+    "ctaText": "联系方式",
+    "ctaTextEn": "Contact us",
+    "ctaHref": "#contact",
+    "stats": []
+  },
+  "work": {
+    "title": "作品集",
+    "titleEn": "Our work",
+    "subtitle": "以下全部为可直接试玩的真实素材，点击卡片即在新标签页打开完整游戏。",
+    "subtitleEn": "Every item below is a live, playable creative. Click any card to open the full game in a new tab."
+  },
+  "contact": {
+    "title": "聊聊你的项目",
+    "titleEn": "Let's talk about your project",
+    "text": "提供玩法参考、目标投放平台与本地化需求，我们会给出对应的制作方案与报价。",
+    "textEn": "Send us a gameplay reference, your target ad platforms and localization needs — we will come back with a plan and a quote.",
+    "email": "jjwfly@163.com",
+    "qrImage": "assets/wechat-qr.png",
+    "qrCaption": "微信扫码，注明来意",
+    "qrCaptionEn": "Scan to chat with us",
+    "emailLabel": "发送邮件",
+    "emailLabelEn": "Email us",
+    "_note": "邮箱已填好；再用你自己的微信二维码覆盖 assets/wechat-qr.png（建议 400×400 以上的清晰图）"
+  },
+  "site": {
+    "title": "H5 可玩广告定制",
+    "titleEn": "H5 Playable Ads Studio",
+    "subtitle": "PLAYABLE ADS",
+    "subtitleEn": "PLAYABLE ADS"
+  },
+  "theme": {
+    "default": "dark"
+  },
+  "games": [
+    {
+      "id": "dice",
+      "title": "彩蛋消消乐",
+      "titleEn": "Dice Match-3",
+      "file": "playable/dice_unity.html",
+      "cover": "",
+      "genre": "三消",
+      "genreEn": "Match-3",
+      "languages": 15,
+      "platforms": [
+        "AppLovin",
+        "Google Ads",
+        "Unity Ads",
+        "Facebook",
+        "ironSource"
+      ],
+      "orientation": "竖屏 9:16",
+      "orientationEn": "Portrait 9:16",
+      "size": "2.3 MB",
+      "description": "深色星空底，连接同色骰子泡泡即可三消，整屏配色很跳。",
+      "descriptionEn": "Connect matching dice bubbles to clear them, on a dark starry backdrop with vivid colors.",
+      "tags": [
+        "三消",
+        "休闲",
+        "蛋仔"
+      ],
+      "tagsEn": [
+        "Match-3",
+        "Casual",
+        "Dice"
+      ],
+      "landingUrl": "https://play.google.com/store/games",
+      "landingUrlIos": "https://www.apple.com/app-store/",
+      "enabled": true,
+      "order": 1,
+      "_note": "体积最小 2.3MB，适合做首发素材"
+    },
+    {
+      "id": "spades",
+      "title": "扑克牌spades",
+      "titleEn": "Poker Spades",
+      "file": "playable/spades_unity.html",
+      "cover": "",
+      "genre": "扑克博弈",
+      "genreEn": "Poker",
+      "languages": 17,
+      "platforms": [
+        "AppLovin",
+        "Google Ads",
+        "Unity Ads",
+        "Facebook",
+        "ironSource"
+      ],
+      "orientation": "竖屏 9:16",
+      "orientationEn": "Portrait 9:16",
+      "size": "3.8 MB",
+      "description": "四人牌桌轮流出牌叫注的 spades 博弈，靠虚张声势赢下底池。",
+      "descriptionEn": "A four-player spades showdown: raise the bid each turn and win the pot by reading the bluff.",
+      "tags": [
+        "扑克牌",
+        "spades",
+        "博弈"
+      ],
+      "tagsEn": [
+        "Poker",
+        "Spades",
+        "Bluffing"
+      ],
+      "landingUrl": "https://play.google.com/store/games",
+      "landingUrlIos": "https://www.apple.com/app-store/",
+      "enabled": true,
+      "order": 2,
+      "_note": "博弈类玩法，转化路径靠诈唬心理"
+    },
+    {
+      "id": "maze",
+      "title": "水果迷宫消除",
+      "titleEn": "Fruit Maze Match",
+      "file": "playable/maze_unity.html",
+      "cover": "",
+      "genre": "迷宫消除",
+      "genreEn": "Maze Match",
+      "languages": 9,
+      "platforms": [
+        "AppLovin",
+        "Google Ads",
+        "Unity Ads",
+        "Facebook",
+        "ironSource"
+      ],
+      "orientation": "竖屏 9:16",
+      "orientationEn": "Portrait 9:16",
+      "size": "3.7 MB",
+      "description": "隔断墙迷宫里配对消除水果，粉调秋日风格，转个弯就能连上同款。",
+      "descriptionEn": "Match and clear fruit across maze walls, in a soft pink autumn style — turn the corner to link the pairs.",
+      "tags": [
+        "消除",
+        "迷宫",
+        "水果"
+      ],
+      "tagsEn": [
+        "Match",
+        "Maze",
+        "Fruit"
+      ],
+      "landingUrl": "https://play.google.com/store/games",
+      "landingUrlIos": "https://www.apple.com/app-store/",
+      "enabled": true,
+      "order": 3,
+      "_note": "需要连通路径的消除玩法"
+    },
+    {
+      "id": "mj",
+      "title": "3D 水果堆叠消除",
+      "titleEn": "3D Fruit Stack",
+      "file": "playable/mj_unity.html",
+      "cover": "",
+      "genre": "3D 堆叠消除",
+      "genreEn": "3D Stack",
+      "languages": 9,
+      "platforms": [
+        "AppLovin",
+        "Google Ads",
+        "Unity Ads",
+        "Facebook",
+        "ironSource"
+      ],
+      "orientation": "竖屏 9:16",
+      "orientationEn": "Portrait 9:16",
+      "size": "4.0 MB",
+      "description": "金色卡片立体堆叠，顶部牌槽配多层叠压，纵深感强。",
+      "descriptionEn": "Golden cards stacked in 3D with a top slot, giving a strong sense of depth.",
+      "tags": [
+        "3D",
+        "消除",
+        "堆叠"
+      ],
+      "tagsEn": [
+        "3D",
+        "Match",
+        "Stacking"
+      ],
+      "landingUrl": "https://play.google.com/store/games",
+      "landingUrlIos": "https://www.apple.com/app-store/",
+      "enabled": true,
+      "order": 4,
+      "_note": "深色华丽底 + 立体堆叠，视觉表现突出"
+    },
+    {
+      "id": "number-hexa",
+      "title": "六边形数字消消",
+      "titleEn": "Hex Number Match",
+      "file": "playable/number-hexa_unity.html",
+      "cover": "",
+      "genre": "六边形数消",
+      "genreEn": "Hex Puzzle",
+      "languages": 16,
+      "platforms": [
+        "AppLovin",
+        "Google Ads",
+        "Unity Ads",
+        "Facebook",
+        "ironSource"
+      ],
+      "orientation": "竖屏 9:16",
+      "orientationEn": "Portrait 9:16",
+      "size": "4.1 MB",
+      "description": "蓝底白色六边形网格，找出和为 10 的数字组合。",
+      "descriptionEn": "Find number pairs that sum to 10 on a blue hexagonal grid.",
+      "tags": [
+        "数字",
+        "六边形",
+        "益智"
+      ],
+      "tagsEn": [
+        "Numbers",
+        "Hexagon",
+        "Puzzle"
+      ],
+      "landingUrl": "https://play.google.com/store/games",
+      "landingUrlIos": "https://www.apple.com/app-store/",
+      "enabled": true,
+      "order": 5,
+      "_note": "蓝色清爽版六边形数字玩法"
+    },
+    {
+      "id": "number-pentagon",
+      "title": "五边形数字消消",
+      "titleEn": "Pentagon Number Match",
+      "file": "playable/number-pentagon_unity.html",
+      "cover": "",
+      "genre": "五边形数消",
+      "genreEn": "Pentagon Puzzle",
+      "languages": 16,
+      "platforms": [
+        "AppLovin",
+        "Google Ads",
+        "Unity Ads",
+        "Facebook",
+        "ironSource"
+      ],
+      "orientation": "竖屏 9:16",
+      "orientationEn": "Portrait 9:16",
+      "size": "4.2 MB",
+      "description": "木纹棕五边形网格，同样是找和为 10 的数字。",
+      "descriptionEn": "The same sum-to-10 challenge on a wood-textured pentagon grid.",
+      "tags": [
+        "数字",
+        "五边形",
+        "益智"
+      ],
+      "tagsEn": [
+        "Numbers",
+        "Pentagon",
+        "Puzzle"
+      ],
+      "landingUrl": "https://play.google.com/store/games",
+      "landingUrlIos": "https://www.apple.com/app-store/",
+      "enabled": true,
+      "order": 6,
+      "_note": "同玩法的五边形变体，体量最大 4.2MB"
+    },
+    {
+      "id": "number-six-side",
+      "title": "六边形数字消消（木质版）",
+      "titleEn": "Hex Number Match (Wood)",
+      "file": "playable/number-six-side_unity.html",
+      "cover": "",
+      "genre": "六边形数消",
+      "genreEn": "Hex Puzzle",
+      "languages": 9,
+      "platforms": [
+        "AppLovin",
+        "Google Ads",
+        "Unity Ads",
+        "Facebook",
+        "ironSource"
+      ],
+      "orientation": "竖屏 9:16",
+      "orientationEn": "Portrait 9:16",
+      "size": "3.5 MB",
+      "description": "米色木质边框的六边形网格，障碍提示更直观。",
+      "descriptionEn": "A hexagonal grid with beige wooden frames and clearer obstacle hints.",
+      "tags": [
+        "数字",
+        "六边形",
+        "木质"
+      ],
+      "tagsEn": [
+        "Numbers",
+        "Hexagon",
+        "Wood"
+      ],
+      "landingUrl": "https://play.google.com/store/games",
+      "landingUrlIos": "https://www.apple.com/app-store/",
+      "enabled": true,
+      "order": 7,
+      "_note": "六边形的木质变体，做差异化投放可换配色"
+    },
+    {
+      "id": "number-wood",
+      "title": "数字方块拼图",
+      "titleEn": "Number Block Puzzle",
+      "file": "playable/number-wood_unity.html",
+      "cover": "",
+      "genre": "数字方块",
+      "genreEn": "Number Blocks",
+      "languages": 17,
+      "platforms": [
+        "AppLovin",
+        "Google Ads",
+        "Unity Ads",
+        "Facebook",
+        "ironSource"
+      ],
+      "orientation": "竖屏 9:16",
+      "orientationEn": "Portrait 9:16",
+      "size": "3.1 MB",
+      "description": "木质轨道里找出数字对与和为 10 的数字对，上方有心数槽。",
+      "descriptionEn": "Find matching numbers and sum-to-10 pairs along wooden tracks, with a life counter on top.",
+      "tags": [
+        "数字",
+        "方块",
+        "益智"
+      ],
+      "tagsEn": [
+        "Numbers",
+        "Blocks",
+        "Puzzle"
+      ],
+      "landingUrl": "https://play.google.com/store/games",
+      "landingUrlIos": "https://www.apple.com/app-store/",
+      "enabled": true,
+      "order": 8,
+      "_note": "玩法最轻巧 3.1MB，可做小体积素材"
+    }
+  ]
+}

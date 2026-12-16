@@ -1,64 +1,910 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN" data-theme="dark">
+
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>H5 可玩广告定制</title>
+  <meta name="description" content="给游戏发行与买量团队做可直接投放的 H5 可玩广告：单文件交付、多语言本地化、mraid 规范、2–5MB 包体。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="H5 可玩广告定制">
+  <meta property="og:description" content="给游戏发行与买量团队做可直接投放的 H5 可玩广告。单文件交付，多语言本地化，mraid 规范，2–5MB 包体。">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a45'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg2: #0e1219;
+      --surface: #151a23;
+      --surface-2: #1b212c;
+      --border: #262e3c;
+      --text: #e8ebf1;
+      --text-dim: #c3cad6;
+      --muted: #8b95a8;
+      --accent: #ff7a45;
+      --accent-2: #ff9d6b;
+      --accent-soft: rgba(255, 122, 69, .13);
+      --shadow: 0 12px 32px rgba(0, 0, 0, .34);
+      --radius: 16px;
+      --maxw: 1200px;
+    }
 
-  <title>Cocos Creator | game</title>
+    html[data-theme="light"] {
+      --bg: #f5f7fa;
+      --bg2: #eef1f6;
+      --surface: #ffffff;
+      --surface-2: #f6f8fc;
+      --border: #e2e7f0;
+      --text: #141922;
+      --text-dim: #3d4653;
+      --muted: #667085;
+      --accent: #e85a24;
+      --accent-2: #f2804f;
+      --accent-soft: rgba(232, 90, 36, .09);
+      --shadow: 0 10px 28px rgba(20, 25, 38, .09);
+    }
 
-  <!--http://www.html5rocks.com/en/mobile/mobifying/-->
-  <meta name="viewport"
-        content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true"/>
+    * {
+      box-sizing: border-box
+    }
 
-  <!--https://developer.apple.com/library/safari/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html-->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="format-detection" content="telephone=no">
+    html {
+      scroll-behavior: smooth
+    }
 
-  <!-- force webkit on 360 -->
-  <meta name="renderer" content="webkit"/>
-  <meta name="force-rendering" content="webkit"/>
-  <!-- force edge on IE -->
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
-  <meta name="msapplication-tap-highlight" content="no">
+    html,
+    body {
+      margin: 0;
+      padding: 0
+    }
 
-  <!-- force full screen on some browser -->
-  <meta name="full-screen" content="yes"/>
-  <meta name="x5-fullscreen" content="true"/>
-  <meta name="360-fullscreen" content="true"/>
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background .25s ease, color .25s ease;
+    }
 
-  <!--fix fireball/issues/3568 -->
-  <!--<meta name="browsermode" content="application">-->
-  <meta name="x5-page-mode" content="app">
+    html[data-lang="en"] body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif
+    }
 
-  <!--<link rel="apple-touch-icon" href=".png" />-->
-  <!--<link rel="apple-touch-icon-precomposed" href=".png" />-->
+    a {
+      color: inherit;
+      text-decoration: none
+    }
 
-  <link rel="stylesheet" type="text/css" href="style.css"/>
+    img {
+      max-width: 100%
+    }
 
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    /* ---------- nav ---------- */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 22px 0
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      flex: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: .3px;
+      line-height: 1.25
+    }
+
+    .brand-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 1.4px;
+      text-transform: uppercase
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-family: inherit;
+      transition: border-color .18s, background .18s, transform .18s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft)
+    }
+
+    .icon-btn:active {
+      transform: scale(.96)
+    }
+
+    .icon-btn .ico {
+      font-size: 14px;
+      line-height: 1
+    }
+
+    .icon-btn.lang {
+      min-width: 52px;
+      justify-content: center;
+      font-weight: 600
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 14px 0 0;
+      padding: 52px 0 56px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--surface);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto -20%;
+      height: 120%;
+      background: radial-gradient(60% 60% at 22% 0%, var(--accent-soft), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      padding: 0 40px
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 5px 13px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(28px, 4.4vw, 46px);
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -.4px;
+      max-width: 19em;
+    }
+
+    .hero-sub {
+      margin: 20px 0 0;
+      max-width: 46em;
+      color: var(--text-dim);
+      font-size: 15.5px;
+      line-height: 1.85
+    }
+
+    html[data-lang="en"] .hero-sub {
+      font-size: 15px;
+      line-height: 1.75
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      border-radius: 11px;
+      padding: 13px 26px;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: inherit;
+      border: 1px solid transparent;
+      transition: .18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 22px var(--accent-soft)
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px)
+    }
+
+    .stats {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin: 44px 0 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .stats li {
+      background: var(--surface);
+      padding: 20px 22px
+    }
+
+    .stats[hidden] {
+      display: none
+    }
+
+    .stats .v {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+      color: var(--accent);
+      line-height: 1.2
+    }
+
+    .stats .l {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted)
+    }
+
+    /* ---------- sections ---------- */
+    .section {
+      padding: 64px 0 0
+    }
+
+    .sec-head {
+      margin-bottom: 26px
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 680;
+      letter-spacing: -.2px
+    }
+
+    .sec-head p {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 46em
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
+      gap: 22px
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent)
+    }
+
+    .card-cover {
+      position: relative;
+      display: block;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: linear-gradient(140deg, var(--surface-2), var(--bg))
+    }
+
+    .cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform .35s ease
+    }
+
+    .card:hover .cover-img {
+      transform: scale(1.05)
+    }
+
+    .cover-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: .5
+    }
+
+    .play-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 2;
+      background: rgba(10, 12, 16, .74);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: .22s ease;
+    }
+
+    .card:hover .play-badge {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .card-body {
+      padding: 16px 17px 17px;
+      display: flex;
+      flex-direction: column;
+      flex: 1
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px
+    }
+
+    .card-head h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 640;
+      letter-spacing: .3px
+    }
+
+    .idx {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums
+    }
+
+    .desc {
+      margin: 9px 0 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+      flex: 1
+    }
+
+    .tags {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 13px 0 0;
+      padding: 0
+    }
+
+    .tags li {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px
+    }
+
+    .tags li.genre {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft)
+    }
+
+    /* ---------- contact ---------- */
+    .contact {
+      margin-top: 64px;
+      padding: 40px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .contact h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 680
+    }
+
+    .contact p.lead {
+      margin: 14px 0 0;
+      color: var(--text-dim);
+      font-size: 15px;
+      max-width: 40em;
+      line-height: 1.85
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 26px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .contact-list .row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex-wrap: wrap
+    }
+
+    .klabel {
+      font-size: 11.5px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      min-width: 52px
+    }
+
+    .mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+      transition: border-color .18s;
+    }
+
+    .mail:hover {
+      border-color: var(--accent)
+    }
+
+    .qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px
+    }
+
+    .qr-cap {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center
+    }
+
+    .qr {
+      width: 190px;
+      height: 190px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .qr img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      margin-top: 56px;
+      padding: 26px 0 44px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted)
+    }
+
+    .foot-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 70px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--surface)
+    }
+
+    .empty .big {
+      font-size: 38px;
+      margin-bottom: 12px
+    }
+
+    .empty code {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--accent)
+    }
+
+    @media (max-width:900px) {
+      .contact {
+        grid-template-columns: 1fr;
+        padding: 30px 24px;
+        gap: 30px
+      }
+
+      .qr {
+        width: 170px;
+        height: 170px
+      }
+    }
+
+    @media (max-width:680px) {
+      .wrap {
+        padding: 0 16px
+      }
+
+      .hero {
+        padding: 34px 0 38px;
+        border-radius: 18px
+      }
+
+      .hero-inner {
+        padding: 0 22px
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .section {
+        padding-top: 48px
+      }
+
+      .sec-head h2 {
+        font-size: 22px
+      }
+
+    }
+  </style>
+  <script>
+    (function () {
+      var K = 'playable-gallery-theme';
+      var t = null;
+      try { t = localStorage.getItem(K); } catch (e) { }
+      if (t !== 'dark' && t !== 'light') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
+
 <body>
-  <div id="GameDiv" cc_exact_fit_screen="true">
-      <div id="Cocos3dGameContainer">
-        <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="99"></canvas>
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand">
+        <div class="logo">&#9654;</div>
+        <div>
+          <div class="brand-name" id="brandName">&#8203;</div>
+          <div class="brand-tag" id="brandTag"></div>
+        </div>
       </div>
-    </div>
-  
+      <div class="nav-actions">
+        <button class="icon-btn lang" id="langBtn" type="button" title="Switch language">EN</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="toggle theme">
+          <span class="ico" id="themeIcon">&#127769;</span><span id="themeText">&#8203;</span>
+        </button>
+      </div>
+    </header>
 
-<!-- Polyfills bundle. -->
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow" id="heroEyebrow"></span>
+        <h1 id="heroTitle"></h1>
+        <p class="hero-sub" id="heroSub"></p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" id="heroCta" href="#contact"></a>
+        </div>
+        <ul class="stats" id="stats"></ul>
+      </div>
+    </section>
 
-<script src="src/polyfills.bundle.js" charset="utf-8"> </script>
+    <section class="section" id="work">
+      <div class="sec-head">
+        <h2 id="workTitle"></h2>
+        <p id="workSub"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
 
+    <section class="contact" id="contact">
+      <div>
+        <h2 id="contactTitle"></h2>
+        <p class="lead" id="contactText"></p>
+        <ul class="contact-list" id="contactList"></ul>
+      </div>
+      <div class="qr-wrap">
+        <div class="qr" id="qrBox"></div>
+        <div class="qr-cap" id="qrCap"></div>
+      </div>
+    </section>
 
-<!-- SystemJS support. -->
-<script src="src/system.bundle.js" charset="utf-8"> </script>
+    <footer>
+      <div class="foot-row">
+        <div id="footRight"></div>
+      </div>
+    </footer>
+  </div>
 
-<!-- Import map -->
-<script src="src/import-map.json" type="systemjs-importmap" charset="utf-8"> </script>
+  <script>
+    (function () {
+      'use strict';
+      var THEME_KEY = 'playable-gallery-theme';
+      var LANG_KEY = 'playable-gallery-lang';
+      var root = document.documentElement;
 
-<script>
-    System.import('./index.js').catch(function(err) { console.error(err); })
-</script>
+      var T = {
+        zh: {
+          themeDark: '深色', themeLight: '浅色', toDark: '切换到深色主题', toLight: '切换到浅色主题',
+          eyebrow: 'H5 PLAYABLE ADS',
+          playNow: '在线试玩 ↗',
+          contactEyebrow: '联系方式',
+          emailLabel: '发送邮件', qrCap: '微信扫码添加',
+          footRight: '© 2026',
+          loadTitle: '配置载入失败',
+          fileTitle: '读不到 games.config.json',
+          fileHint: '浏览器禁止在 file:// 协议下读取本地 JSON。<br>请双击运行目录里的「启动预览.cmd」，或在命令行执行 node server.cjs 后访问提示的地址。',
+          emptyTitle: '还没有配置任何试玩',
+          emptyHint: '在 games.config.json 的 games 数组里加一条试试。',
+          langBtn: 'EN', langTitle: '切换到英文'
+        },
+        en: {
+          themeDark: 'Dark', themeLight: 'Light', toDark: 'Switch to dark theme', toLight: 'Switch to light theme',
+          eyebrow: 'H5 PLAYABLE ADS',
+          playNow: 'Play live ↗',
+          contactEyebrow: 'Get in touch',
+          emailLabel: 'Email us', qrCap: 'Scan to add us on WeChat',
+          footRight: '© 2026',
+          loadTitle: 'Failed to load config',
+          fileTitle: 'Cannot read games.config.json',
+          fileHint: 'Browsers block reading local JSON over file://.<br>Double-click "启动预览.cmd" in this folder, or run node server.cjs and open the URL it prints.',
+          emptyTitle: 'No playable ads configured yet',
+          emptyHint: 'Add an entry to the games array in games.config.json.',
+          langBtn: '中', langTitle: '切换到中文'
+        }
+      };
 
+      function detectLang() {
+        try { var s = localStorage.getItem(LANG_KEY); if (s === 'zh' || s === 'en') return s; } catch (e) { }
+        var l = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || '';
+        l = String(l).toLowerCase();
+        return (l.indexOf('zh') === 0) ? 'zh' : 'en';
+      }
+
+      var LANG = detectLang();
+      function t(k) { return (T[LANG] && T[LANG][k]) || (T.en[k] || ''); }
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function pick(o, k) {
+        if (!o) return '';
+        if (LANG === 'en') { var v = o[k + 'En']; if (v !== undefined && v !== null && v !== '') return v; }
+        return o[k] !== undefined ? o[k] : '';
+      }
+      function el(id) { return document.getElementById(id); }
+
+      function setTheme(v, persist) {
+        if (v !== 'dark' && v !== 'light') v = 'dark';
+        root.setAttribute('data-theme', v);
+        el('themeIcon').textContent = (v === 'dark' ? '\u2600' : '\u263D');
+        el('themeText').textContent = (v === 'dark' ? t('themeLight') : t('themeDark'));
+        el('themeBtn').setAttribute('aria-label', v === 'dark' ? t('toLight') : t('toDark'));
+        el('themeBtn').setAttribute('title', v === 'dark' ? t('toLight') : t('toDark'));
+        if (persist) { try { localStorage.setItem(THEME_KEY, v); } catch (e) { } }
+      }
+      function storedTheme() { try { var v = localStorage.getItem(THEME_KEY); return (v === 'dark' || v === 'light') ? v : null; } catch (e) { return null; } }
+
+      function applyLang() {
+        root.setAttribute('data-lang', LANG);
+        root.setAttribute('lang', LANG === 'zh' ? 'zh-CN' : 'en');
+        el('langBtn').textContent = t('langBtn');
+        el('langBtn').title = t('langTitle');
+        setTheme(root.getAttribute('data-theme'), false);
+      }
+
+      el('themeBtn').addEventListener('click', function () {
+        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+      });
+      el('langBtn').addEventListener('click', function () {
+        LANG = (LANG === 'zh' ? 'en' : 'zh');
+        try { localStorage.setItem(LANG_KEY, LANG); } catch (e) { }
+        applyLang();
+        if (CFG) render(CFG);
+      });
+
+      var CFG = null;
+
+      window.pvImgError = function (img) {
+        var fb = img.getAttribute('data-fb');
+        if (fb) { img.removeAttribute('data-fb'); img.src = fb; } else { img.remove(); }
+      };
+
+      function cardHTML(g, i) {
+        var file = esc(g.file || '');
+        var title = esc(pick(g, 'title') || g.id || 'Untitled');
+        var auto = (g.cover === undefined || g.cover === null || g.cover === '' || g.cover === false);
+        var coverPath = auto ? ('assets/previews/' + encodeURIComponent(g.id || '') + '.jpg') : g.cover;
+        var fb = auto ? ('assets/previews/' + encodeURIComponent(g.id || '') + '.png') : '';
+        var cover = '<img class="cover-img" src="' + esc(coverPath) + '" alt="' + title + '" loading="lazy"'
+          + (fb ? ' data-fb="' + esc(fb) + '"' : '') + ' onerror="pvImgError(this)">';
+        var fallback = '<div class="cover-fallback">' + esc((pick(g, 'title') || g.id || '?').charAt(0)) + '</div>';
+
+        var chips = '';
+        var genre = pick(g, 'genre');
+        if (genre) { chips += '<li class="genre">' + esc(genre) + '</li>'; }
+        var tags = pick(g, 'tags') || [];
+        tags.forEach(function (x) { if (x !== genre) { chips += '<li>' + esc(x) + '</li>'; } });
+
+        return '<article class="card">'
+          + '<a class="card-cover" href="' + file + '" target="_blank" rel="noopener" title="' + title + '">'
+          + fallback + cover + '<span class="play-badge">' + esc(t('playNow')) + '</span></a>'
+          + '<div class="card-body">'
+          + '<div class="card-head"><h3>' + title + '</h3><span class="idx">' + String(i + 1).padStart(2, '0') + '</span></div>'
+          + '<p class="desc">' + esc(pick(g, 'description')) + '</p>'
+          + (chips ? '<ul class="tags">' + chips + '</ul>' : '')
+          + '</div></article>';
+      }
+
+      function render(cfg) {
+        CFG = cfg;
+        var site = cfg.site || {}, brand = cfg.brand || {}, hero = cfg.hero || {},
+          work = cfg.work || {}, contact = cfg.contact || {};
+        var st = pick(site, 'title') || 'Playable Ads';
+        document.title = st;
+        var og = document.querySelector('meta[property="og:title"]'); if (og) og.setAttribute('content', st);
+        var ogi = document.querySelector('meta[property="og:image"]');
+        var oim = pick(brand, 'ogImage');
+        if (ogi && oim) ogi.setAttribute('content', oim);
+        var ogd = document.querySelector('meta[property="og:description"]');
+        if (ogd) { var sd = pick(site, 'description') || pick(hero, 'subtitle'); if (sd) ogd.setAttribute('content', sd); }
+
+        el('brandName').textContent = pick(brand, 'name') || '';
+        el('brandTag').textContent = pick(brand, 'tagline') || '';
+        el('heroEyebrow').textContent = t('eyebrow');
+        el('heroTitle').textContent = pick(hero, 'title') || '';
+        el('heroSub').textContent = pick(hero, 'subtitle') || '';
+        var c1 = el('heroCta'); c1.textContent = pick(hero, 'ctaText') || ''; c1.setAttribute('href', hero.ctaHref || '#contact');
+
+        var stats = hero.stats || [];
+        el('stats').innerHTML = stats.map(function (s) {
+          return '<li><div class="v">' + esc(s.value) + '</div><div class="l">' + esc(pick(s, 'label')) + '</div></li>';
+        }).join('');
+        el('stats').hidden = !stats.length;
+
+        el('workTitle').textContent = pick(work, 'title') || '';
+        el('workSub').textContent = pick(work, 'subtitle') || '';
+
+        var list = (cfg.games || []).filter(function (g) { return g && g.enabled !== false && g.file; });
+        list.sort(function (a, b) {
+          var oa = typeof a.order === 'number' ? a.order : 999, ob = typeof b.order === 'number' ? b.order : 999;
+          return oa - ob;
+        });
+        el('grid').innerHTML = list.length
+          ? list.map(cardHTML).join('')
+          : '<div class="empty"><div class="big">&#128230;</div>'
+          + '<div style="color:var(--text);font-size:15px;margin-bottom:8px">' + esc(t('emptyTitle')) + '</div>'
+          + '<div>' + esc(t('emptyHint')) + '</div></div>';
+
+        el('contactTitle').textContent = pick(contact, 'title') || '';
+        el('contactText').textContent = pick(contact, 'text') || '';
+        var rows = '';
+        if (contact.email) {
+          rows += '<li class="row"><span class="klabel">' + esc(pick(contact, 'emailLabel') || t('emailLabel')) + '</span>'
+            + '<a class="mail" href="mailto:' + esc(contact.email) + '">' + esc(contact.email) + '</a></li>';
+        }
+        el('contactList').innerHTML = rows;
+        if (contact.qrImage) {
+          el('qrBox').innerHTML = '<img src="' + esc(contact.qrImage) + '" alt="WeChat QR" onerror="this.remove()">';
+          el('qrCap').textContent = pick(contact, 'qrCaption') || t('qrCap');
+        } else {
+          el('qrBox').innerHTML = '';
+          el('qrCap').textContent = '';
+        }
+        el('footRight').textContent = t('footRight') + ' ' + (pick(brand, 'name') || '');
+
+        if (!storedTheme() && cfg.theme && cfg.theme.default) { setTheme(cfg.theme.default, false); }
+      }
+
+      applyLang();
+      fetch('games.config.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(render)
+        .catch(function (err) {
+          el('grid').innerHTML = '<div class="empty"><div class="big">&#9888;</div>'
+            + '<div style="color:var(--text);font-size:15px;margin-bottom:8px">' + esc(t('fileTitle')) + '</div>'
+            + '<div>' + t('fileHint') + '</div></div>';
+          if (!CFG) { el('heroTitle').textContent = t('loadTitle'); }
+        });
+    })();
+  </script>
 </body>
+
 </html>
